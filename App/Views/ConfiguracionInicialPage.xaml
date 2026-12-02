@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    x:Class="BibliotecaTecnologica.Views.ConfiguracionInicialPage"
+    x:DataType="vm:ConfiguracionInicialViewModel"
+    Title="Configuración inicial">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="15">
+
+            <Label
+                Text="Biblioteca Tecnológica"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Registrar primer administrador"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <Entry
+                Placeholder="Nombre completo"
+                Text="{Binding Nombre}" />
+
+            <Entry
+                Placeholder="Nombre de usuario"
+                Text="{Binding Usuario}" />
+
+            <Entry
+                Placeholder="Contraseña"
+                IsPassword="True"
+                Text="{Binding Contrasena}" />
+
+            <Entry
+                Placeholder="Confirmar contraseña"
+                IsPassword="True"
+                Text="{Binding ConfirmarContrasena}" />
+
+            <Button
+                Text="Crear administrador"
+                Command="{Binding CrearAdministradorCommand}"
+                IsEnabled="{Binding PuedeGuardar}" />
+
+            <ActivityIndicator
+                IsRunning="{Binding Ocupado}"
+                IsVisible="{Binding Ocupado}" />
+
+            <Label
+                Text="{Binding Mensaje}"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

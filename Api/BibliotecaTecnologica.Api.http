@@ -1,0 +1,11 @@
+@BibliotecaTecnologica.Api_HostAddress = http://localhost:5166
+
+GET {{BibliotecaTecnologica.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{BibliotecaTecnologica.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

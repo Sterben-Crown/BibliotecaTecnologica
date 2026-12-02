@@ -1,0 +1,167 @@
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.PrestamosPage"
+    x:DataType="vm:PrestamosViewModel"
+    Title="Préstamos">
+
+    <CollectionView
+        ItemsSource="{Binding Prestamos}"
+        SelectionMode="None">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20" Spacing="12">
+
+                <Label
+                    Text="Préstamos de equipos"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Text="Registrar préstamo"
+                    FontSize="18"
+                    FontAttributes="Bold" />
+
+                <!-- Elegimos el equipo disponible -->
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Equipo:"
+                        VerticalOptions="Center" />
+
+                    <Picker
+                        Grid.Column="1"
+                        Title="Selecciona un equipo"
+                        ItemsSource="{Binding EquiposDisponibles}"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        SelectedItem="{Binding EquipoSeleccionado}" />
+
+                </Grid>
+
+                <!-- Elegimos quién recibe el equipo -->
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Prestatario:"
+                        VerticalOptions="Center" />
+
+                    <Picker
+                        Grid.Column="1"
+                        Title="Selecciona un alumno"
+                        ItemsSource="{Binding PrestatariosActivos}"
+                        ItemDisplayBinding="{Binding Nombre}"
+                        SelectedItem="{Binding PrestatarioSeleccionado}" />
+
+                </Grid>
+
+                <!-- Elegimos la fecha límite -->
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Fecha límite:"
+                        VerticalOptions="Center" />
+
+                    <DatePicker
+                        Grid.Column="1"
+                        Date="{Binding FechaLimite}"
+                        Format="dd/MM/yyyy" />
+
+                </Grid>
+
+                <!-- Observaciones de la entrega -->
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Observaciones:"
+                        VerticalOptions="Start" />
+
+                    <Editor
+                        Grid.Column="1"
+                        Placeholder="Observaciones de la entrega"
+                        AutoSize="TextChanges"
+                        HeightRequest="80"
+                        Text="{Binding Observaciones}" />
+
+                </Grid>
+
+                <Button
+                    Text="Registrar préstamo"
+                    Command="{Binding RegistrarCommand}"
+                    IsEnabled="{Binding PuedeGuardar}" />
+
+                <Button
+                    Text="Actualizar información"
+                    Command="{Binding CargarCommand}" />
+
+                <ActivityIndicator
+                    IsRunning="{Binding Ocupado}"
+                    IsVisible="{Binding Ocupado}" />
+
+                <Label
+                    Text="{Binding Mensaje}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Historial de préstamos"
+                    FontSize="20"
+                    FontAttributes="Bold"
+                    Margin="0,15,0,5" />
+
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.EmptyView>
+            <Label
+                Text="Todavía no hay préstamos registrados."
+                Margin="20"
+                HorizontalOptions="Center" />
+        </CollectionView.EmptyView>
+
+        <!-- Mostramos el historial -->
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="modelos:PrestamoItem">
+
+                <Border
+                    Stroke="Gray"
+                    StrokeThickness="1"
+                    Padding="12"
+                    Margin="20,4">
+
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="{Binding Equipo}"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Text="{Binding Prestatario,
+                            StringFormat='Prestatario: {0}'}" />
+
+                        <Label
+                            Text="{Binding Estado,
+                            StringFormat='Estado: {0}'}" />
+
+                        <Label
+                            Text="{Binding FechaLimiteTexto}" />
+
+                        <!-- Este botón aparece solo en préstamos activos -->
+                        <Button
+                            Text="Registrar devolución completa"
+                            IsVisible="{Binding PuedeDevolver}"
+                            CommandParameter="{Binding Id}"
+                            Clicked="ConfirmarDevolucion"
+                            HorizontalOptions="End" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

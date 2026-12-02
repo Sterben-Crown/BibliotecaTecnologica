@@ -1,0 +1,55 @@
+﻿
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="BibliotecaTecnologica.Views.MenuPrincipalPage"
+    Title="Menú principal">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="15">
+
+            <Label
+                Text="Biblioteca Tecnológica"
+                FontSize="26"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                Text="Menú principal"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+            <!-- Apartados principales -->
+            <Button
+                Text="Inventario"
+                Clicked="AbrirInventario" />
+
+            <Button
+                Text="Prestatarios"
+                Clicked="AbrirPrestatarios" />
+
+            <Button
+                Text="Préstamos y devoluciones"
+                Clicked="AbrirPrestamos" />
+
+            <Button
+                Text="Reportes"
+                Clicked="AbrirReportes" />
+
+            <!-- Solo lo mostramos a los administradores -->
+            <Button
+                x:Name="UsuariosButton"
+                Text="Administrar usuarios"
+                Clicked="AbrirUsuarios"
+                IsVisible="False" />
+
+            <!-- Cerramos la sesión y regresamos al acceso -->
+            <Button
+                Text="Cerrar sesión"
+                Clicked="CerrarSesion"
+                Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

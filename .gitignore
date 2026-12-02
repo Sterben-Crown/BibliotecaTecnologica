@@ -9,3 +9,23 @@ obj/
 
 # OS-generated files
 .DS_Store
+# Configuracion privada de la API
+Api/appsettings.json
+Api/appsettings.Development.json
+Api/appsettings.Production.json
+
+# Datos y respaldos locales
+*.bak
+*.mdf
+*.ldf
+*.db
+*.sqlite
+*.sqlite3
+*.zip
+.env
+.env.*
+
+# Archivos de compilacion
+**/bin/
+**/obj/
+.vs/

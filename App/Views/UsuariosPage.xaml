@@ -1,0 +1,177 @@
+﻿
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.UsuariosPage"
+    x:DataType="vm:UsuariosViewModel"
+    Title="Usuarios">
+
+    <CollectionView
+        ItemsSource="{Binding Usuarios}"
+        SelectedItem="{Binding Seleccionado}"
+        SelectionMode="Single">
+
+        <CollectionView.Header>
+            <VerticalStackLayout Padding="20" Spacing="12">
+
+                <Label
+                    Text="Administración de usuarios"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Text="{Binding TituloFormulario}"
+                    FontSize="18"
+                    FontAttributes="Bold" />
+
+                <!-- Nombre de la persona -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Nombre completo:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Nombre del usuario"
+                        Text="{Binding Nombre}" />
+
+                </Grid>
+
+                <!-- Nombre para iniciar sesión -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Usuario de acceso:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Nombre para ingresar"
+                        Text="{Binding NombreUsuario}" />
+
+                </Grid>
+
+                <!-- Contraseña nueva -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Contraseña:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Contraseña nueva"
+                        IsPassword="True"
+                        Text="{Binding Contrasena}" />
+
+                </Grid>
+
+                <Label
+                    Text="Al editar, deja la contraseña vacía para conservar la anterior."
+                    FontSize="12" />
+
+                <!-- Elegimos los permisos -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Rol:"
+                        VerticalOptions="Center" />
+
+                    <Picker
+                        Grid.Column="1"
+                        Title="Selecciona un rol"
+                        ItemsSource="{Binding Roles}"
+                        SelectedItem="{Binding Rol}" />
+
+                </Grid>
+
+                <!-- Activamos o desactivamos una cuenta existente -->
+                <HorizontalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Cuenta activa:"
+                        VerticalOptions="Center" />
+
+                    <Switch
+                        IsToggled="{Binding Activo}"
+                        IsEnabled="{Binding PuedeCambiarActivo}" />
+
+                </HorizontalStackLayout>
+
+                <Button
+                    Text="Guardar usuario"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding PuedeGuardar}" />
+
+                <Button
+                    Text="Nuevo usuario"
+                    Command="{Binding NuevoCommand}" />
+
+                <Button
+                    Text="Actualizar lista"
+                    Command="{Binding ActualizarCommand}" />
+
+                <ActivityIndicator
+                    IsRunning="{Binding Ocupado}"
+                    IsVisible="{Binding Ocupado}" />
+
+                <Label
+                    Text="{Binding Mensaje}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Selecciona una cuenta de la lista para editarla."
+                    FontAttributes="Italic" />
+
+            </VerticalStackLayout>
+        </CollectionView.Header>
+
+        <CollectionView.EmptyView>
+            <Label
+                Text="No hay usuarios registrados."
+                HorizontalOptions="Center"
+                Margin="20" />
+        </CollectionView.EmptyView>
+
+        <CollectionView.ItemTemplate>
+
+            <DataTemplate x:DataType="modelos:UsuarioItem">
+
+                <Border
+                    Stroke="Gray"
+                    StrokeThickness="1"
+                    Padding="12"
+                    Margin="20,4">
+
+                    <VerticalStackLayout Spacing="5">
+
+                        <Label
+                            Text="{Binding Nombre}"
+                            FontSize="18"
+                            FontAttributes="Bold" />
+
+                        <Label
+                            Text="{Binding NombreUsuario,
+                            StringFormat='Usuario: {0}'}" />
+
+                        <Label
+                            Text="{Binding Rol,
+                            StringFormat='Rol: {0}'}" />
+
+                        <Label
+                            Text="{Binding EstadoTexto}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </DataTemplate>
+
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

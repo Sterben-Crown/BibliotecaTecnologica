@@ -1,0 +1,206 @@
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.ReportesPage"
+    x:DataType="vm:ReportesViewModel"
+    Title="Reportes">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="12">
+
+            <Label
+                Text="Reportes de Biblioteca Tecnológica"
+                FontSize="24"
+                FontAttributes="Bold" />
+
+            <!-- Elegimos cuál reporte queremos ver -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Inventario por tipo"
+                    Command="{Binding VerInventarioCommand}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Historial de préstamos"
+                    Command="{Binding VerPrestamosCommand}" />
+
+            </Grid>
+
+            <!-- Actualizamos los reportes usando hilos -->
+            <Label
+                Text="Actualización de reportes"
+                FontSize="18"
+                FontAttributes="Bold" />
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Actualizar reportes"
+                    Command="{Binding ProcesarCommand}"
+                    IsEnabled="{Binding PuedeProcesar}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Cancelar revisión"
+                    Command="{Binding CancelarCommand}"
+                    IsEnabled="{Binding PuedeCancelar}" />
+
+            </Grid>
+
+            <!-- Mostramos el avance de la actualización -->
+            <ProgressBar
+                Progress="{Binding Progreso}"
+                HeightRequest="12" />
+
+            <Label
+                Text="{Binding PorcentajeTexto}"
+                HorizontalOptions="Center"
+                FontAttributes="Bold" />
+
+            <Label
+                Text="{Binding MensajeProceso}"
+                HorizontalTextAlignment="Center" />
+
+            <ActivityIndicator
+                IsRunning="{Binding Ocupado}"
+                IsVisible="{Binding Ocupado}" />
+
+        </VerticalStackLayout>
+
+        <!-- Resumen de los registros consultados -->
+        <Label
+            Grid.Row="1"
+            Text="{Binding Mensaje}" />
+
+        <!-- Primer reporte: inventario con sus tipos -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Inventario}"
+            IsVisible="{Binding MostrarInventario}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No hay equipos para mostrar."
+                    HorizontalOptions="Center"
+                    Margin="10" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="modelos:ReporteInventarioItem">
+
+                    <Border
+                        Stroke="Gray"
+                        StrokeThickness="1"
+                        Padding="12"
+                        Margin="0,0,0,10">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label
+                                Text="{Binding Nombre}"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Tipo,
+                                StringFormat='Tipo: {0}'}" />
+
+                            <Label
+                                Text="{Binding NumeroSerie,
+                                StringFormat='Serie: {0}'}" />
+
+                            <Label
+                                Text="{Binding EstadoTexto,
+                                StringFormat='Estado: {0}'}" />
+
+                            <Label
+                                Text="{Binding CaracteristicasTexto}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+        <!-- Segundo reporte: historial de préstamos -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Prestamos}"
+            IsVisible="{Binding MostrarPrestamos}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No hay préstamos para mostrar."
+                    HorizontalOptions="Center"
+                    Margin="10" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="modelos:ReportePrestamoItem">
+
+                    <Border
+                        Stroke="Gray"
+                        StrokeThickness="1"
+                        Padding="12"
+                        Margin="0,0,0,10">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label
+                                Text="{Binding Equipo}"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Prestatario,
+                                StringFormat='Prestatario: {0}'}" />
+
+                            <Label
+                                Text="{Binding NumeroControl,
+                                StringFormat='Control: {0}'}" />
+
+                            <Label
+                                Text="{Binding EntregadoPor,
+                                StringFormat='Entregado por: {0}'}" />
+
+                            <Label
+                                Text="{Binding EstadoTexto,
+                                StringFormat='Estado: {0}'}" />
+
+                            <Label
+                                Text="{Binding FechaPrestamoTexto}" />
+
+                            <Label
+                                Text="{Binding FechaLimiteTexto}" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

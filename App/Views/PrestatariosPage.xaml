@@ -1,0 +1,174 @@
+﻿
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.PrestatariosPage"
+    x:DataType="vm:PrestatariosViewModel"
+    Title="Prestatarios">
+
+    <CollectionView
+        ItemsSource="{Binding Prestatarios}"
+        SelectedItem="{Binding Seleccionado}"
+        SelectionMode="Single">
+
+        <CollectionView.Header>
+
+            <VerticalStackLayout Padding="20" Spacing="12">
+
+                <Label
+                    Text="Administración de prestatarios"
+                    FontSize="24"
+                    FontAttributes="Bold" />
+
+                <!-- Buscamos por ID usando genéricos -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="10">
+
+                    <Label
+                        Text="Buscar por ID:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="ID del alumno"
+                        Keyboard="Numeric"
+                        Text="{Binding BuscarId}" />
+
+                </Grid>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                    <Button
+                        Grid.Column="0"
+                        Text="Buscar alumno"
+                        Command="{Binding BuscarCommand}" />
+
+                    <Button
+                        Grid.Column="1"
+                        Text="Mostrar todos"
+                        Command="{Binding MostrarTodosCommand}" />
+
+                </Grid>
+
+                <Label
+                    Text="{Binding TituloFormulario}"
+                    FontSize="18"
+                    FontAttributes="Bold" />
+
+                <!-- Nombre del alumno -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="10">
+
+                    <Label
+                        Text="Nombre completo:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Nombre del alumno"
+                        Text="{Binding Nombre}" />
+
+                </Grid>
+
+                <!-- Número de control -->
+                <Grid ColumnDefinitions="160,*" ColumnSpacing="10">
+
+                    <Label
+                        Text="Número de control:"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Número de control"
+                        Text="{Binding NumeroControl}" />
+
+                </Grid>
+
+                <HorizontalStackLayout Spacing="12">
+
+                    <Label
+                        Text="Alumno activo:"
+                        VerticalOptions="Center" />
+
+                    <Switch
+                        IsToggled="{Binding Activo}" />
+
+                </HorizontalStackLayout>
+
+                <Button
+                    Text="Guardar alumno"
+                    Command="{Binding GuardarCommand}"
+                    IsEnabled="{Binding PuedeGuardar}" />
+
+                <Button
+                    Text="Nuevo alumno"
+                    Command="{Binding NuevoCommand}" />
+
+                <Button
+                    Text="Eliminar alumno seleccionado"
+                    IsVisible="{Binding PuedeEliminar}"
+                    IsEnabled="{Binding PuedeGuardar}"
+                    Clicked="ConfirmarEliminacion" />
+
+                <Button
+                    Text="Actualizar lista"
+                    Command="{Binding ActualizarCommand}" />
+
+                <Label
+                    Text="{Binding Mensaje}"
+                    HorizontalTextAlignment="Center" />
+
+                <Label
+                    Text="Selecciona un alumno de la lista para editarlo."
+                    FontAttributes="Italic" />
+
+            </VerticalStackLayout>
+
+        </CollectionView.Header>
+
+        <CollectionView.EmptyView>
+            <Label
+                Text="No hay alumnos para mostrar."
+                Margin="20"
+                HorizontalOptions="Center" />
+        </CollectionView.EmptyView>
+
+        <CollectionView.ItemTemplate>
+
+            <DataTemplate x:DataType="modelos:PrestatarioItem">
+
+                <Border
+                    Stroke="Gray"
+                    StrokeThickness="1"
+                    Margin="20,4"
+                    Padding="12">
+
+                    <VerticalStackLayout Spacing="4">
+
+                        <Label
+                            Text="{Binding Nombre}"
+                            FontAttributes="Bold"
+                            FontSize="17" />
+
+                        <Label
+                            Text="{Binding Id,
+                            StringFormat='ID: {0}'}" />
+
+                        <Label
+                            Text="{Binding NumeroControl,
+                            StringFormat='Control: {0}'}" />
+
+                        <Label
+                            Text="{Binding EstadoTexto}" />
+
+                    </VerticalStackLayout>
+
+                </Border>
+
+            </DataTemplate>
+
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+
+</ContentPage>

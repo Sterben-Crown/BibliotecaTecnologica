@@ -1,0 +1,316 @@
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.DetalleEquipoPage"
+    x:DataType="vm:DetalleEquipoViewModel"
+    Title="Equipo">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label
+                Text="{Binding Titulo}"
+                FontSize="24"
+                FontAttributes="Bold" />
+
+            <!-- Tipo de equipo -->
+            <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                <Label
+                    Text="Tipo de equipo:"
+                    VerticalOptions="Center" />
+
+                <Picker
+                    Grid.Column="1"
+                    Title="Selecciona un tipo"
+                    ItemsSource="{Binding NombresTipos}"
+                    SelectedIndex="{Binding IndiceTipo}"
+                    IsEnabled="{Binding PuedeElegirTipo}" />
+
+            </Grid>
+
+            <!-- Nombre -->
+            <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                <Label
+                    Text="Nombre:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    Grid.Column="1"
+                    Placeholder="Nombre del equipo"
+                    Text="{Binding Nombre}" />
+
+            </Grid>
+
+            <!-- Número de serie -->
+            <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                <Label
+                    Text="Número de serie:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    Grid.Column="1"
+                    Placeholder="Número de serie"
+                    Text="{Binding NumeroSerie}" />
+
+            </Grid>
+
+            <!-- Datos de laptops y computadoras -->
+            <VerticalStackLayout
+                IsVisible="{Binding EsComputadora}"
+                Spacing="15">
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="RAM (GB):"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Ejemplo: 16"
+                        Keyboard="Numeric"
+                        Text="{Binding RamTexto}" />
+
+                </Grid>
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Almacenamiento (GB):"
+                        VerticalOptions="Center" />
+
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Ejemplo: 512"
+                        Keyboard="Numeric"
+                        Text="{Binding CapacidadTexto}" />
+
+                </Grid>
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+
+                    <Label
+                        Text="Tipo de almacenamiento:"
+                        VerticalOptions="Center" />
+
+                    <Picker
+                        Grid.Column="1"
+                        Title="Selecciona el almacenamiento"
+                        SelectedIndex="{Binding IndiceAlmacenamiento}">
+
+                        <Picker.Items>
+                            <x:String>HDD</x:String>
+                            <x:String>SSD</x:String>
+                            <x:String>Mixto</x:String>
+                        </Picker.Items>
+
+                    </Picker>
+
+                </Grid>
+
+            </VerticalStackLayout>
+
+            <!-- Solo para laptops -->
+            <Grid
+                IsVisible="{Binding EsLaptop}"
+                ColumnDefinitions="150,*"
+                ColumnSpacing="12">
+
+                <Label
+                    Text="¿Funciona la batería?"
+                    VerticalOptions="Center" />
+
+                <Switch
+                    Grid.Column="1"
+                    HorizontalOptions="Start"
+                    IsToggled="{Binding BateriaFunciona}" />
+
+            </Grid>
+
+            <!-- Solo para computadoras de escritorio -->
+            <Grid
+                IsVisible="{Binding EsEscritorio}"
+                ColumnDefinitions="150,*"
+                ColumnSpacing="12">
+
+                <Label
+                    Text="¿Incluye periféricos?"
+                    VerticalOptions="Center" />
+
+                <Switch
+                    Grid.Column="1"
+                    HorizontalOptions="Start"
+                    IsToggled="{Binding IncluyePerifericos}" />
+
+            </Grid>
+
+            <!-- Solo para kits electrónicos -->
+            <Grid
+                IsVisible="{Binding EsKit}"
+                ColumnDefinitions="150,*"
+                ColumnSpacing="12">
+
+                <Label
+                    Text="Modelo de placa:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    Grid.Column="1"
+                    Placeholder="Ejemplo: Arduino Uno"
+                    Text="{Binding ModeloPlaca}" />
+
+            </Grid>
+
+            <!-- Solo para equipos generales -->
+            <Grid
+                IsVisible="{Binding EsGeneral}"
+                ColumnDefinitions="150,*"
+                ColumnSpacing="12">
+
+                <Label
+                    Text="Observaciones:"
+                    VerticalOptions="Start" />
+
+                <Editor
+                    Grid.Column="1"
+                    Placeholder="Descripción del equipo"
+                    AutoSize="TextChanges"
+                    HeightRequest="90"
+                    Text="{Binding Observaciones}" />
+
+            </Grid>
+
+            <!-- Los componentes se editan después de guardar el equipo. -->
+            <Label
+                IsVisible="{Binding EsNuevo}"
+                Text="Primero guarda el equipo. Luego entra a Editar para agregar sus componentes y accesorios."
+                FontAttributes="Italic" />
+
+            <VerticalStackLayout
+                IsVisible="{Binding TieneEquipoGuardado}"
+                Spacing="12">
+
+                <BoxView
+                    Color="Gray"
+                    HeightRequest="1"
+                    Margin="0,8" />
+
+                <Label
+                    Text="Componentes y accesorios"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Text="Registra las piezas que deben acompañar al equipo. La API bloquea cambios cuando está prestado o de baja."
+                    LineBreakMode="WordWrap" />
+
+                <Label
+                    Text="{Binding TituloComponente}"
+                    FontSize="17"
+                    FontAttributes="Bold" />
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+                    <Label Text="Componente:" VerticalOptions="Center" />
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Ejemplo: Cable USB"
+                        Text="{Binding ComponenteNombre}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+                    <Label Text="Modelo (opcional):" VerticalOptions="Center" />
+                    <Entry
+                        Grid.Column="1"
+                        Placeholder="Ejemplo: USB 2.0"
+                        Text="{Binding ComponenteModelo}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="150,*" ColumnSpacing="12">
+                    <Label Text="Cantidad esperada:" VerticalOptions="Center" />
+                    <Entry
+                        Grid.Column="1"
+                        Keyboard="Numeric"
+                        Text="{Binding CantidadComponenteTexto}" />
+                </Grid>
+
+                <HorizontalStackLayout Spacing="12">
+                    <Label Text="Obligatorio para entrega:" VerticalOptions="Center" />
+                    <Switch IsToggled="{Binding ComponenteObligatorio}" />
+                </HorizontalStackLayout>
+
+                <Button
+                    Text="{Binding TextoGuardarComponente}"
+                    Command="{Binding GuardarComponenteCommand}"
+                    IsEnabled="{Binding PuedeGestionarComponentes}" />
+
+                <Button
+                    Text="Nuevo componente"
+                    Command="{Binding NuevoComponenteCommand}"
+                    IsEnabled="{Binding PuedeGestionarComponentes}" />
+
+                <Button
+                    Text="Eliminar componente seleccionado"
+                    IsVisible="{Binding HayComponenteSeleccionado}"
+                    IsEnabled="{Binding PuedeGestionarComponentes}"
+                    Clicked="ConfirmarEliminacionComponente" />
+
+                <Label
+                    Text="Piezas registradas"
+                    FontSize="17"
+                    FontAttributes="Bold" />
+
+                <!-- BindableLayout funciona dentro del ScrollView existente. -->
+                <VerticalStackLayout
+                    BindableLayout.ItemsSource="{Binding Componentes}"
+                    Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate x:DataType="modelos:ComponenteEquipoItem">
+                            <Border Stroke="Gray" StrokeThickness="1" Padding="12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Nombre}" FontAttributes="Bold" />
+                                    <Label Text="{Binding ModeloTexto}" />
+                                    <Label Text="{Binding Resumen}" />
+                                    <Button
+                                        Text="Editar este componente"
+                                        HorizontalOptions="End"
+                                        CommandParameter="{Binding .}"
+                                        Clicked="EditarComponente" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+
+            <!-- Guardar -->
+            <Button
+                Text="Guardar equipo"
+                Command="{Binding GuardarCommand}"
+                IsEnabled="{Binding PuedeGuardar}" />
+
+            <!-- Eliminar solo si ya existe -->
+            <Button
+                Text="Eliminar equipo"
+                IsVisible="{Binding PuedeEliminar}"
+                IsEnabled="{Binding PuedeGuardar}"
+                Clicked="ConfirmarEliminacion" />
+
+            <!-- Indicador de carga -->
+            <ActivityIndicator
+                IsRunning="{Binding Ocupado}"
+                IsVisible="{Binding Ocupado}" />
+
+            <!-- Mostramos errores y mensajes del formulario -->
+            <Label
+                Text="{Binding Mensaje}"
+                HorizontalTextAlignment="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

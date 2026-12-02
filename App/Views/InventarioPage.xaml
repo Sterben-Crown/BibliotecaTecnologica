@@ -1,0 +1,135 @@
+﻿
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:BibliotecaTecnologica.ViewModels"
+    xmlns:modelos="clr-namespace:BibliotecaTecnologica.Modelos"
+    x:Class="BibliotecaTecnologica.Views.InventarioPage"
+    x:DataType="vm:InventarioViewModel"
+    Title="Inventario">
+
+    <Grid
+        Padding="20"
+        RowDefinitions="Auto,Auto,*"
+        RowSpacing="12">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="10">
+
+            <Label
+                Text="Inventario de equipos"
+                FontSize="24"
+                FontAttributes="Bold" />
+
+            <Button
+                Text="Registrar equipo"
+                Clicked="RegistrarEquipo" />
+
+            <!-- Buscamos equipos mediante su ID -->
+            <Grid ColumnDefinitions="130,*" ColumnSpacing="12">
+
+                <Label
+                    Text="Buscar por ID:"
+                    VerticalOptions="Center" />
+
+                <Entry
+                    Grid.Column="1"
+                    Placeholder="ID del equipo"
+                    Keyboard="Numeric"
+                    Text="{Binding BuscarId}" />
+
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                <Button
+                    Grid.Column="0"
+                    Text="Buscar equipo"
+                    Command="{Binding BuscarCommand}" />
+
+                <Button
+                    Grid.Column="1"
+                    Text="Mostrar todos"
+                    Command="{Binding MostrarTodosCommand}" />
+
+            </Grid>
+
+            <Button
+                Text="Actualizar inventario"
+                Command="{Binding CargarCommand}" />
+
+        </VerticalStackLayout>
+
+        <Label
+            Grid.Row="1"
+            Text="{Binding Mensaje}" />
+
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Equipos}"
+            SelectionMode="None">
+
+            <CollectionView.EmptyView>
+                <Label
+                    Text="No hay equipos para mostrar."
+                    HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+
+                <DataTemplate x:DataType="modelos:EquipoInventario">
+
+                    <Border
+                        Stroke="Gray"
+                        StrokeThickness="1"
+                        Padding="12"
+                        Margin="0,0,0,10">
+
+                        <VerticalStackLayout Spacing="6">
+
+                            <Label
+                                Text="{Binding Nombre}"
+                                FontSize="18"
+                                FontAttributes="Bold" />
+
+                            <Label
+                                Text="{Binding Id, StringFormat='ID: {0}'}" />
+
+                            <Label
+                                Text="{Binding TipoNombre}" />
+
+                            <Label
+                                Text="{Binding NumeroSerie, StringFormat='Serie: {0}'}" />
+
+                            <Label
+                                Text="{Binding EstadoTexto, StringFormat='Estado: {0}'}" />
+
+                            <Label
+                                Text="{Binding DatosTecnicos}"
+                                LineBreakMode="WordWrap" />
+
+                            <!-- Consultamos la ficha y sus componentes -->
+                            <Button
+                                Text="Ver ficha y revisión"
+                                CommandParameter="{Binding Id}"
+                                Clicked="VerFichaEquipo" />
+
+                            <!-- Seguimos teniendo la opción de editar -->
+                            <Button
+                                Text="Editar"
+                                CommandParameter="{Binding Id}"
+                                Clicked="EditarEquipo"
+                                HorizontalOptions="End" />
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </DataTemplate>
+
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
